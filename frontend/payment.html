@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment — Elura</title>
+  <meta name="description" content="Complete your payment securely for handmade candles and resin art." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span>🕯️</span> Elura
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="icon">☀️</span>
+        </button>
+
+        <a href="cart.html" class="cart-btn" aria-label="Cart">
+          🛒
+          <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+        </a>
+
+        <a href="login.html" class="auth-btn" id="loginBtn">Login</a>
+        <span class="user-greeting" id="userGreeting" style="display:none;">
+          Hi, <strong id="userName"></strong>
+        </span>
+        <button class="logout-btn" id="logoutBtn" style="display:none;">Logout</button>
+
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ PAYMENT PAGE ═══ -->
+  <div class="payment-page">
+    <div class="payment-container">
+
+      <!-- ─── Order Summary Card ─── -->
+      <div class="payment-card order-summary-card" id="orderSummaryCard">
+        <div class="payment-card-header">
+          <span class="payment-card-icon">📋</span>
+          <h2>Order Summary</h2>
+        </div>
+        <div class="order-summary-body">
+          <div class="summary-row">
+            <span>Total Items</span>
+            <span id="summaryItems">0</span>
+          </div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="summaryShipping">₹0</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row summary-total">
+            <span>Total Amount</span>
+            <span id="summaryTotal">₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Payment Method Card ─── -->
+      <div class="payment-card" id="paymentMethodCard">
+        <div class="payment-card-header">
+          <span class="payment-card-icon">💳</span>
+          <h2>Payment Method</h2>
+        </div>
+
+        <div class="payment-methods">
+          <label class="payment-method-option selected" id="method-card">
+            <input type="radio" name="paymentMethod" value="card" checked />
+            <div class="method-radio"></div>
+            <div class="method-info">
+              <span class="method-icon">💳</span>
+              <div>
+                <strong>Credit / Debit Card</strong>
+                <small>Visa, Mastercard, RuPay</small>
+              </div>
+            </div>
+          </label>
+
+          <label class="payment-method-option" id="method-upi">
+            <input type="radio" name="paymentMethod" value="upi" />
+            <div class="method-radio"></div>
+            <div class="method-info">
+              <span class="method-icon">📱</span>
+              <div>
+                <strong>UPI</strong>
+                <small>Google Pay, PhonePe, Paytm</small>
+              </div>
+            </div>
+          </label>
+
+          <label class="payment-method-option" id="method-cod">
+            <input type="radio" name="paymentMethod" value="cod" />
+            <div class="method-radio"></div>
+            <div class="method-info">
+              <span class="method-icon">🏠</span>
+              <div>
+                <strong>Cash on Delivery</strong>
+                <small>Pay when you receive</small>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <!-- ─── Card Form ─── -->
+        <div class="payment-form" id="cardForm">
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required />
+          </div>
+          <div class="form-group">
+            <label for="cardHolder">Card Holder Name</label>
+            <input type="text" id="cardHolder" placeholder="Name on card" required />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cardExpiry">Expiry Date</label>
+              <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required />
+            </div>
+            <div class="form-group">
+              <label for="cardCvv">CVV</label>
+              <input type="password" id="cardCvv" placeholder="•••" maxlength="4" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── UPI Form ─── -->
+        <div class="payment-form" id="upiForm" style="display:none;">
+          <div class="form-group">
+            <label for="upiId">UPI ID</label>
+            <input type="text" id="upiId" placeholder="yourname@upi" required />
+          </div>
+        </div>
+
+        <!-- ─── COD Message ─── -->
+        <div class="payment-form" id="codForm" style="display:none;">
+          <div class="cod-message">
+            <span class="cod-icon">🚚</span>
+            <p>You will pay <strong id="codAmount">₹0</strong> at the time of delivery.</p>
+            <small>Please keep exact change ready for a smooth experience.</small>
+          </div>
+        </div>
+
+        <!-- ─── Error Alert ─── -->
+        <div class="alert" id="paymentAlert"></div>
+
+        <!-- ─── Pay Button ─── -->
+        <button class="pay-btn" id="payBtn" onclick="handlePayment()">
+          <span class="pay-btn-text">Proceed to Pay</span>
+          <div class="pay-btn-spinner" id="paySpinner" style="display:none;"></div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ SUCCESS MODAL ═══ -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal">
+      <div class="modal-icon" id="modalIcon">🎉</div>
+      <h2 id="modalTitle">Payment Successful!</h2>
+      <p id="modalMessage">Your order has been placed. Thank you for shopping with Elura!</p>
+      <button class="btn btn-primary" onclick="goHome()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">🕯️ Elura</div>
+        <p>Handmade Candles & Resin Art — bringing warmth and beauty to your space.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="login.html">Account</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>📧 hello@elura.com</p>
+        <p>📱 +91 98765 43210</p>
+        <p>📍 Ahmedabad, India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Elura. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/payment.js"></script>
+</body>
+</html>

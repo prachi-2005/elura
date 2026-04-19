@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — Elura</title>
+  <meta name="description" content="Review your cart and checkout your handmade candle and resin art selections." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span>🕯️</span> Elura
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="cart.html" class="active">Cart</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="icon">☀️</span>
+        </button>
+
+        <a href="cart.html" class="cart-btn" aria-label="Cart">
+          🛒
+          <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+        </a>
+
+        <a href="login.html" class="auth-btn" id="loginBtn">Login</a>
+        <span class="user-greeting" id="userGreeting" style="display:none;">
+          Hi, <strong id="userName"></strong>
+        </span>
+        <button class="logout-btn" id="logoutBtn" style="display:none;">Logout</button>
+
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ CART ═══ -->
+  <div class="cart-page">
+    <div class="cart-container">
+      <div class="section-header">
+        <h2>Your Cart</h2>
+        <p>Review your items before checkout</p>
+        <div class="section-line"></div>
+      </div>
+
+      <div id="cartContent">
+        <!-- Cart items rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">🕯️ Elura</div>
+        <p>Handmade Candles & Resin Art — bringing warmth and beauty to your space.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="login.html">Account</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>📧 hello@elura.com</p>
+        <p>📱 +91 98765 43210</p>
+        <p>📍 Ahmedabad, India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Elura. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
